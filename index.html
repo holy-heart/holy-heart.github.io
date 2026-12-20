@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>holy-heart · Portfolio Data &amp; IA</title>
+<meta name="description" content="Ingénierie des données, analyse et IA appliquée. Trois projets à explorer, de la collecte d’offres d’emploi à l’identification par l’iris.">
+<meta name="theme-color" content="#f8faff">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="art.js"></script>
+<script defer src="app.js"></script>
+<script defer src="portrait.js"></script>
+</head>
+<body id="accueil">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.68 22.6c.58.1.79-.25.79-.56v-2.18c-3.24.71-3.92-1.37-3.92-1.37-.52-1.36-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.77 2.73 1.26 3.39.96.11-.75.4-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.75 0-1.27.46-2.31 1.2-3.12-.12-.29-.52-1.48.12-3.08 0 0 .99-.31 3.2 1.19a11 11 0 0 1 5.84 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.79.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.47-2.73 5.45-5.32 5.74.42.36.79 1.07.79 2.16v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7z"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4.3 14.4 4.3 9.5a7.7 7.7 0 1 1 15.4 0C19.7 14.4 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.7"/></symbol>
+</svg>
+<header>
+ <nav class="wrap" aria-label="Navigation principale">
+  <a class="brand" href="#accueil"><img src="logo.svg" width="36" height="32" alt="">Yacine FEZOUI</a>
+  <a href="#projets">Projets</a>
+  <a href="#parcours">Parcours</a>
+  <a class="git" href="https://github.com/holy-heart" target="_blank" rel="noopener noreferrer" aria-label="Profil GitHub de holy-heart"><svg aria-hidden="true"><use href="#git"/></svg><span>GitHub</span></a>
+ </nav>
+</header>
+<main>
+ <section class="intro" aria-labelledby="titre">
+  <div class="wrap hero">
+   <div class="copy">
+    <div class="identite">
+     <img id="portrait" hidden width="88" height="88" alt="Photo de profil">
+     <div class="status"><span>Disponible en CDI</span><span><svg aria-hidden="true"><use href="#pin"/></svg>Île-de-France · Mobilité France entière</span></div>
+    </div>
+    <h1 id="titre">Ingénieur Data<br>&amp; <em>IA appliquée.</em></h1>
+    <p>Diplômé d'un Master Data & Informatique décisionnelle (Sorbonne), avec une expérience en conseil data & IA : projets de migration ETL Talend vers PySpark (AWS) et d'IA générative (RAG) sur Dataiku. Projet personnel d'analyse des offres d'emploi data avec Airflow, Snowflake, dbt et des LLM. Certifié AWS, Google Cloud et Dataiku. Disponible immédiatement pour un CDI en Île-de-France ; mobile France entière.</p>
+    <a class="cta" href="#projets"><svg aria-hidden="true"><use href="#grid"/></svg>Explorer mes projets</a>
+   </div>
+   <div class="scene" aria-hidden="true"><canvas id="relief" width="1600" height="1072"></canvas></div>
+  </div>
+ </section>
+ <section class="wrap selection" id="projets" aria-labelledby="projets-titre">
+  <div class="sect-heading"><h2 id="projets-titre">Projets sélectionnés</h2>
+   <div class="switch filters" role="group" aria-label="Filtrer par domaine">
+    <button type="button" aria-pressed="true" data-filter="all">Tous</button>
+    <button type="button" aria-pressed="false" data-filter="eng">Data Engineering</button>
+    <button type="button" aria-pressed="false" data-filter="bi">Analyse &amp; BI</button>
+    <button type="button" aria-pressed="false" data-filter="ml">IA &amp; ML</button>
+   </div>
+  </div>
+  <div id="gallery">
+   <a class="project" data-domain="eng ml" href="#offres" aria-haspopup="dialog">
+    <div class="cover whale"><img src="art/baleine-pipeline.webp" width="1585" height="992" alt=""><span><svg aria-hidden="true"><use href="#plus"/></svg></span></div>
+    <h3>Pipeline ELT et IA pour analyser 1 090 offres d’emploi data</h3>
+    <p>Un modèle de langage repère-t-il mieux les compétences recherchées qu’une liste de mots-clés&nbsp;?</p>
+    <div class="tech">Airflow <b>·</b> Docker <b>·</b> Snowflake <b>·</b> dbt</div>
+   </a>
+   <a class="project" data-domain="bi" href="#ventes" aria-haspopup="dialog">
+    <div class="cover bike"><img src="art/velo.webp" width="1587" height="991" alt=""><span><svg aria-hidden="true"><use href="#plus"/></svg></span></div>
+    <h3>Analyse des ventes de vélos et d’accessoires avec Power BI</h3>
+    <p>Sur la boutique en ligne d’AdventureWorks, les accessoires se vendent plus souvent que les vélos. Rapportent-ils davantage&nbsp;?</p>
+    <div class="tech">SQL Server <b>·</b> Power BI <b>·</b> DAX</div>
+   </a>
+   <a class="project" data-domain="ml" href="#iris" aria-haspopup="dialog">
+    <div class="cover iris"><canvas id="iris-art" width="1040" height="650" aria-hidden="true"></canvas><span><svg aria-hidden="true"><use href="#plus"/></svg></span></div>
+    <h3>Identification de personnes par l’iris avec OpenCV</h3>
+    <p>Sur 384 images, comment reconnaître un iris tout en écartant les correspondances incertaines&nbsp;?</p>
+    <div class="tech">Python <b>·</b> OpenCV <b>·</b> Django</div>
+   </a>
+  </div>
+ </section>
+ <section class="wrap experience" id="parcours" aria-labelledby="parcours-titre">
+  <div class="lead">
+   <h2 id="parcours-titre">Mon parcours</h2>
+   <p>Je recherche un CDI en priorité en Île-de-France et je suis mobile dans toute la France.</p>
+  </div>
+  <div class="timeline">
+   <article><div class="meta">Avril à septembre 2026 · Paris</div>
+    <h3>Data Engineer chez Equancy</h3>
+    <p>Lors de mon stage de fin d’études, j’ai développé un outil Python qui analyse 450&nbsp;traitements Talend et décrit leur logique en moins de dix minutes. L’équipe s’appuyait sur cette description pour générer puis vérifier les scripts PySpark sur AWS.</p>
+    <p>En parallèle, j’ai conçu sur Dataiku un assistant qui retrouve les passages utiles de la documentation RH et propose des réponses aux e-mails.</p>
+   </article>
+   <article><div class="meta">2026 · Double diplôme</div>
+    <h3>Informatique décisionnelle et science des données</h3>
+    <p>Master EID2 à l’Université Sorbonne Paris Nord et master WISD à l’Université Sidi Mohamed Ben Abdellah de Fès.</p>
+   </article>
+   <article><div class="meta">Février à juin 2023 · Alger</div>
+    <h3>Développement web chez Algérie Ferries</h3>
+    <p>En stage dans une équipe de trois, j’ai contribué à une application qui permet aux équipes à terre de suivre les embarquements, les débarquements et les congés de 731&nbsp;marins.</p>
+   </article>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#accueil"><img src="logo.svg" width="34" height="30" alt="">holy-heart</a>
+ <a class="git" href="https://github.com/holy-heart" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#git"/></svg>Mon profil GitHub</a></div>
+</footer>
+<dialog id="detail" aria-labelledby="case-name">
+ <div class="dialog-head"><span class="meta" id="domain"></span><button aria-label="Fermer le projet" id="close" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button></div>
+ <div id="story"></div>
+</dialog>
+</body></html>
