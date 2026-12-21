@@ -4,7 +4,7 @@ const all=(s,p=document)=>[...p.querySelectorAll(s)];
 const projects=all('.project');
 const links={
  offres:'observatoire-competences-data',
- ventes:'exploration-adventureworks-powerbi',
+ ventes:'sales-data-warehouse-powerbi',
  iris:'Identification-individus-iris'
 };
 function github(key){
@@ -33,12 +33,13 @@ const pipeline=[
  ['Extraction','<p>Snowflake Cortex extrait les compétences, l’expérience et les modalités de télétravail sous forme de JSON. Un tableau de bord Streamlit permet ensuite d’explorer les résultats par métier.</p>'],
  ['Déploiement','<p>GitHub Actions teste chaque modification dans un schéma Snowflake temporaire. Les modèles dbt hors IA sont ensuite déployés et la documentation est publiée automatiquement.</p>']
 ];
-function screenshot(page,label){
- return '<div class="report"><a href="art/rapport-'+page+'.png" target="_blank" rel="noopener"><img src="art/rapport-'+page+'.png" alt="'+label+'"><span>Agrandir la page du rapport Power BI</span></a></div>';
+const salesPDF='https://github.com/holy-heart/'+links.ventes+'/blob/master/AdventureWorks.pdf';
+function salesPreview(file,label){
+ return '<div class="report"><a href="art/ventes-'+file+'.png" target="_blank" rel="noopener noreferrer"><img src="art/ventes-'+file+'.png" alt="'+label+'"><span>Agrandir la synthèse</span></a></div>';
 }
 const sales=[
- ['Produits en ligne',bars([['Accessoires',36092/60398,'36 092 · 59,8 %'],['Vélos',15205/60398,'15 205 · 25,2 %'],['Vêtements',9101/60398,'9 101 · 15,1 %']])+'<p class="note">Sur les 60 398 lignes de vente en ligne, les accessoires arrivent en tête. Dans le graphique du chiffre d’affaires ci-dessous, les vélos les dépassent largement.</p>'+screenshot(1,'Rapport Power BI des ventes en ligne. Les vélos génèrent le plus de chiffre d’affaires.')],
- ['Canaux de vente',bars([['En ligne',60398/121253,'60 398 · 49,8 %'],['Revendeurs',60855/121253,'60 855 · 50,2 %']])+'<p class="note">Les deux canaux comptent presque autant de lignes de vente, à 457 lignes près. Leur chiffre d’affaires cumulé atteint 109,81 millions d’euros.</p>'+screenshot(4,'Rapport Power BI comparant le canal internet et les revendeurs. Total cumulé de 109,81 millions d’euros.')]
+ ['Paniers vélo','<p>En 2013, 7 191 des 9 706 commandes web contenant un vélo comprennent aussi un accessoire. Le casque arrive en tête avec 3 153 commandes. Je testerais une suggestion de casque au panier en suivant la marge par commande et le taux de conversion.</p>'+salesPreview('paniers','Commandes web avec vélo en 2013. 74,1 % incluent un accessoire et 2 515 ne contiennent aucun accessoire.')],
+ ['Rentabilité du mobilier','<p>Entre 2014 et 2015, les ventes de mobilier progressent de 32,3 %, mais le profit augmente de seulement 1 %. Les gains sur les bibliothèques compensent de justesse les baisses sur les trois autres familles. Au quatrième trimestre, le profit recule même de 1 608 unités monétaires.</p>'+salesPreview('mobilier','Le taux de profit du mobilier passe de 10,26 % à 7,83 %. En 2015, les tables enregistrent une perte de 6 467 unités monétaires.')]
 ];
 function metrics(ok,rejected){
  return '<div class="metrics"><div><strong>'+ok+'</strong>Identifications correctes</div><div><strong>0</strong>Fausses identifications</div><div><strong>'+rejected+'</strong>'+ (rejected?'Rejet':'Rejets')+'</div></div><p class="note">'+(ok>128?'Chaque prise de vue est testée à tour de rôle. Les images à identifier ne figurent jamais parmi leurs propres références.':'128 images à identifier, une par œil. Les 256 images des deux autres prises de vue servent de références.')+'</p>';
@@ -56,12 +57,13 @@ const pages={
   demos:[compare,pipeline]
  },
  ventes:{
-  domain:'Analyse et BI · Projet personnel, 2026',
-  title:'Analyse des ventes de vélos et d’accessoires avec Power BI',
-  content:'<p class="highlight">Les accessoires représentent près de 60 % des lignes de vente en ligne. Pourtant, les vélos génèrent le plus de chiffre d’affaires. J’ai étudié cet écart dans Power BI à partir des données de démonstration AdventureWorks.</p>'+
-  demo('Répartition des lignes de vente',sales)+
-  '<h3>Comment j’ai construit le rapport</h3><p>J’ai relié Power BI aux deux tables de ventes SQL Server, l’une pour Internet, l’autre pour les revendeurs. Mes mesures DAX comparent les ventes et les coûts par canal, produit et territoire sur cinq pages.</p>'+
-  '<h3>Pourquoi distinguer volume et revenu ?</h3><p>Une ligne de vente peut correspondre à plusieurs unités d’un produit. Les 121 253 lignes du rapport représentent 214 378 unités vendues. Un classement par fréquence d’achat ne suffit donc pas pour évaluer la contribution d’un produit au chiffre d’affaires.</p>',
+  domain:'Analyse et BI · Power BI et DAX',
+  title:'Ventes de vélos et rentabilité du mobilier',
+  content:'<p class="highlight">Quel accessoire suggérer à l’achat d’un vélo ? Pourquoi le profit du mobilier stagne-t-il malgré la hausse des ventes ? Deux rapports Power BI explorent ces questions à partir de données de vente.</p>'+
+  demo('Explorer les résultats',sales)+
+  '<a class="repo" href="'+salesPDF+'" target="_blank" rel="noopener noreferrer">AdventureWorks (PDF)</a> <a class="repo" href="'+salesPDF.replace("AdventureWorks.pdf","Hypermarche.pdf")+'" target="_blank" rel="noopener noreferrer">Hypermarché (PDF)</a>'+
+  '<h3>AdventureWorks · SQL Server</h3><p>J’ai comparé les ventes en ligne et celles des revendeurs sur 121 253 lignes. Pour identifier les achats groupés, j’ai ensuite compté les commandes web distinctes contenant un vélo, puis celles qui incluaient aussi un accessoire.</p>'+
+  '<h3>Hypermarché · Talend et Oracle</h3><p>J’ai développé deux flux Talend pour charger les fichiers Excel dans Oracle et préparer l’analyse de 10 000 lignes de vente et de 4 522 objectifs. Pour comprendre la rentabilité du mobilier, j’ai décomposé la variation du profit par trimestre et par famille de produits.</p>',
   demos:[sales]
  },
  iris:{
@@ -75,6 +77,12 @@ const pages={
   demos:[shots]
  }
 };
+const ventesTitle=get('a.project[href="#ventes"] h3');
+if(ventesTitle)ventesTitle.textContent=pages.ventes.title;
+const ventesIntro=get('a.project[href="#ventes"] p');
+if(ventesIntro)ventesIntro.textContent='Quels accessoires les cyclistes achètent-ils avec leur vélo ? Pourquoi le profit du mobilier stagne-t-il malgré la hausse des ventes ?';
+const ventesTech=get('a.project[href="#ventes"] .tech');
+if(ventesTech)ventesTech.textContent='Power BI · DAX · SQL Server · Talend · Oracle';
 let fromCard=null;
 function render(){
  const key=location.hash.slice(1);
