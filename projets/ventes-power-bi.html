@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analyse de ventes avec Power BI, Yacine Fezoui</title>
+<meta name="description" content="Deux rapports Power BI, de la modélisation des ventes à la décision commerciale : AdventureWorks et un hypermarché.">
+<link rel="canonical" href="https://holy-heart.github.io/projets/ventes-power-bi.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Yacine Fezoui">
+<meta property="og:title" content="Analyse de ventes avec Power BI, Yacine Fezoui">
+<meta property="og:description" content="Deux rapports Power BI, de la modélisation des ventes à la décision commerciale : AdventureWorks et un hypermarché.">
+<meta property="og:url" content="https://holy-heart.github.io/projets/ventes-power-bi.html">
+<meta property="og:image" content="https://holy-heart.github.io/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3b2568">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="large tete">
+ <a class="nom" href="../index.html"><img src="../logo.svg" width="34" height="31" alt="">Yacine Fezoui</a>
+ <a href="../index.html#profil">Profil</a><a href="../index.html#projets">Projets</a>
+ <a class="ext" href="https://github.com/holy-heart">GitHub</a><a class="ext" href="https://www.linkedin.com/in/yacine-fezoui/">LinkedIn</a>
+ <a class="bouton" href="#contact">Contact</a>
+</header>
+<main class="large">
+<a class="retour" href="../index.html#projets">Tous les projets</a>
+<h1>Analyse de ventes avec Power BI</h1>
+<div class="page">
+<aside class="apropos">
+ <h2>À propos</h2>
+ <p>AdventureWorks&nbsp;: projet personnel. Hypermarché&nbsp;: projet universitaire.</p>
+ <ul class="liens"><li><a href="https://github.com/holy-heart/sales-data-warehouse-powerbi">Code sur GitHub</a></li><li><a href="https://github.com/holy-heart/sales-data-warehouse-powerbi/blob/master/AdventureWorks.pdf">Rapport AdventureWorks (PDF)</a></li><li><a href="https://github.com/holy-heart/sales-data-warehouse-powerbi/blob/master/Hypermarche.pdf">Rapport Hypermarché (PDF)</a></li></ul>
+ <ul class="outils"><li>Power BI</li><li>DAX</li><li>SQL Server</li><li>Talend</li><li>Oracle</li><li>Excel</li></ul>
+</aside>
+<article class="readme">
+<p>Deux études indépendantes, de la modélisation des ventes à la décision commerciale. La première porte sur AdventureWorks, un fabricant de vélos fictif créé par Microsoft. La seconde porte sur les ventes et les objectifs d’un hypermarché.</p>
+
+<h2>AdventureWorks</h2>
+
+<p>Les données viennent de SQL Server. Le rapport compte six pages, avec des mesures écrites en DAX.</p>
+
+<h3>Achats groupés</h3>
+
+<p>Sur le web en 2013, 7&nbsp;191 des 9&nbsp;706 commandes contenant un vélo incluent un accessoire, soit 74&nbsp;%. Le casque arrive en tête avec 3&nbsp;153 commandes. Une piste serait de proposer un casque au panier, et de comparer la marge et le taux de conversion avec un groupe témoin.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Rapport Power BI : les accessoires achetés avec un vélo"><img src="../images/ventes-paniers.webp" width="1600" height="900" alt="Rapport Power BI : les accessoires achetés avec un vélo" loading="lazy"></button></figure>
+
+<h3>Web et revendeurs</h3>
+
+<p>Les revendeurs représentent 73,3&nbsp;% du chiffre d’affaires, mais leur marge n’est que de 0,58&nbsp;%. Les vélos y sont vendus à perte, et les composants compensent en grande partie.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Rapport Power BI : ventes par canal"><img src="../images/ventes-canaux.webp" width="1600" height="913" alt="Rapport Power BI : ventes par canal" loading="lazy"></button></figure>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Rapport Power BI : marge par catégorie de produits"><img src="../images/ventes-marge.webp" width="1600" height="913" alt="Rapport Power BI : marge par catégorie de produits" loading="lazy"></button></figure>
+
+<h2>Hypermarché</h2>
+
+<p>Deux flux Talend chargent les fichiers Excel dans Oracle et préparent une table de faits et ses dimensions.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Flux Talend : une table Oracle répartie entre ventes, produits et clients"><img src="../images/ventes-talend.webp" width="1206" height="310" alt="Flux Talend : une table Oracle répartie entre ventes, produits et clients" loading="lazy"></button></figure>
+
+<p>Entre 2014 et 2015, les ventes de mobilier progressent de 32,3&nbsp;%, mais le taux de profit recule de 10,26&nbsp;% à 7,83&nbsp;%. Les bibliothèques compensent de justesse la baisse des trois autres familles.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Rapport Power BI : ventes et profit du mobilier"><img src="../images/ventes-mobilier.webp" width="1600" height="900" alt="Rapport Power BI : ventes et profit du mobilier" loading="lazy"></button></figure>
+
+<p>Sur 10&nbsp;000 lignes de vente, 8&nbsp;263 retrouvent un objectif. Les autres concernent les petites et moyennes entreprises, absentes du fichier d’objectifs. Le rapport n’affiche donc pas de taux d’atteinte.</p>
+</article>
+</div>
+<p class="suite">Projet suivant&nbsp;: <a href="boutique-jeux-video.html">Base de données d’une boutique de jeux vidéo</a></p>
+</main>
+<section class="contact" id="contact"><div class="large">
+ <div><h2>Un poste data à pourvoir&nbsp;?</h2><p>Disponible pour un CDI en Île-de-France ou ailleurs en France.</p></div>
+ <div><a class="mail" href="mailto:yacine.fezoui2002@gmail.com">yacine.fezoui2002@gmail.com</a>
+ <div class="actions"><button class="bouton" id="copier" type="button">Copier l’adresse</button><a class="bouton vide" href="https://www.linkedin.com/in/yacine-fezoui/">LinkedIn</a><a class="bouton vide" href="https://github.com/holy-heart">GitHub</a></div></div>
+ <small>Yacine Fezoui, 2026</small>
+</div></section>
+<dialog aria-label="Image agrandie"><button class="bouton" type="button">Fermer</button><img src="data:," alt=""></dialog>
+<script src="../site.js"></script>
+</body>
+</html>

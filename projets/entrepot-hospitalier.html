@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrepôt de données hospitalières, Yacine Fezoui</title>
+<meta name="description" content="Un LLM lit des documents d’hôpitaux, chaque valeur est vérifiée, puis rangée dans un entrepôt Oracle en étoile.">
+<link rel="canonical" href="https://holy-heart.github.io/projets/entrepot-hospitalier.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Yacine Fezoui">
+<meta property="og:title" content="Entrepôt de données hospitalières, Yacine Fezoui">
+<meta property="og:description" content="Un LLM lit des documents d’hôpitaux, chaque valeur est vérifiée, puis rangée dans un entrepôt Oracle en étoile.">
+<meta property="og:url" content="https://holy-heart.github.io/projets/entrepot-hospitalier.html">
+<meta property="og:image" content="https://holy-heart.github.io/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3b2568">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="large tete">
+ <a class="nom" href="../index.html"><img src="../logo.svg" width="34" height="31" alt="">Yacine Fezoui</a>
+ <a href="../index.html#profil">Profil</a><a href="../index.html#projets">Projets</a>
+ <a class="ext" href="https://github.com/holy-heart">GitHub</a><a class="ext" href="https://www.linkedin.com/in/yacine-fezoui/">LinkedIn</a>
+ <a class="bouton" href="#contact">Contact</a>
+</header>
+<main class="large">
+<a class="retour" href="../index.html#projets">Tous les projets</a>
+<h1>Entrepôt de données hospitalières</h1>
+<div class="page">
+<aside class="apropos">
+ <h2>À propos</h2>
+ <p>Projet de master, équipe de six. Ma partie&nbsp;: la base Oracle, ses déclencheurs, son dictionnaire de données, et la fusion des deux bases.</p>
+ <ul class="liens"><li><a href="https://github.com/holy-heart/healthcare-data-warehouse-llm">Code sur GitHub</a></li></ul>
+ <ul class="outils"><li>Oracle</li><li>SQL</li><li>PL/SQL</li><li>Python</li><li>LLM</li><li>Data warehouse</li><li>Data quality</li><li>Jaro-Winkler</li></ul>
+</aside>
+<article class="readme">
+<p>Combien de lits, dans quel service, dans quel hôpital&nbsp;? Chaque établissement l’écrit à sa façon&nbsp;: une fiche, un tableau, un rapport. Ce projet lit ces documents, vérifie ce qui en est extrait et le range dans un entrepôt de données que l’on peut interroger en SQL.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Un document d’hôpital à gauche, ce qui arrive dans l’entrepôt à droite"><img src="../images/hopital-document.webp" width="1620" height="927" alt="Un document d’hôpital à gauche, ce qui arrive dans l’entrepôt à droite" loading="lazy"></button><figcaption>À gauche, le document. À droite, ce qui est gardé. Les hôpitaux de cette démonstration sont fictifs.</figcaption></figure>
+
+<h2>Parcours d’une donnée</h2>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Le parcours : documents, extraction, contrôle de preuve, base Oracle, spécialité, entrepôt"><img src="../images/hopital-parcours.webp" width="1600" height="388" alt="Le parcours : documents, extraction, contrôle de preuve, base Oracle, spécialité, entrepôt" loading="lazy"></button></figure>
+
+<ol>
+ <li>Un LLM transforme le document en JSON et recopie, pour chaque service, la ligne qui le prouve.</li>
+ <li>Si cette ligne est introuvable dans le document, le service est écarté.</li>
+ <li>Les zéros, les valeurs négatives et les doublons sont retirés et notés dans un journal.</li>
+ <li>Le nom du service est rapproché d’une liste de spécialités.</li>
+ <li>Les données sont chargées dans l’entrepôt, puis onze contrôles vérifient que rien ne s’est perdu.</li>
+</ol>
+
+<h2>Rapprocher les noms de services</h2>
+
+<p>Pour comparer des hôpitaux, il faut savoir que «&nbsp;Maternité&nbsp;» et «&nbsp;Gynécologie-obstétrique&nbsp;» parlent de la même spécialité. Choisir le nom le plus ressemblant ne suffit pas&nbsp;:</p>
+
+<div class="tableau"><table>
+<thead><tr><th scope="col">Nom dans le document</th><th scope="col">Nom le plus proche</th><th scope="col">Méthode retenue</th></tr></thead>
+<tbody>
+<tr><td>Radiologie</td><td>Cardiologie</td><td>Imagerie médicale</td></tr>
+<tr><td>Neurochirurgie</td><td>Neurologie</td><td>Neurochirurgie</td></tr>
+<tr><td>Service de psychatrie 2</td><td>Psychiatrie</td><td>Psychiatrie</td></tr>
+<tr><td>Thanatologie</td><td>Oncologie</td><td>à vérifier</td></tr>
+</tbody></table></div>
+
+<p>La méthode retenue cherche d’abord un nom connu, puis une spécialité citée en toutes lettres. Le score de Jaro-Winkler ne sert qu’aux fautes de frappe. Sur 499 noms de services réels, on passe de 289 erreurs à une seule, et 128 noms douteux restent sans réponse.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Sur 499 noms, le plus proche se trompe 289 fois, la méthode retenue une seule fois"><img src="../images/hopital-rapprochement.webp" width="1600" height="573" alt="Sur 499 noms, le plus proche se trompe 289 fois, la méthode retenue une seule fois" loading="lazy"></button><figcaption>Résultat optimiste&nbsp;: la liste des noms connus a été écrite après lecture de ces 499 noms.</figcaption></figure>
+
+<h2>Modèle en étoile</h2>
+
+<p>Un nombre de lits est un état, pas un flux&nbsp;: on ne peut pas additionner 2024 et 2025. Dans la démonstration, cela donnerait 5&nbsp;234 lits au lieu de 2&nbsp;773. Une vue garde donc la dernière valeur connue de chaque service.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Table de faits fait_capacite entourée de cinq dimensions"><img src="../images/hopital-etoile.webp" width="1600" height="812" alt="Table de faits fait_capacite entourée de cinq dimensions" loading="lazy"></button></figure>
+
+<h2>Exemple de question</h2>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Nombre de lits déclarés dans chaque établissement"><img src="../images/hopital-questions.webp" width="1600" height="616" alt="Nombre de lits déclarés dans chaque établissement" loading="lazy"></button><figcaption>Lits déclarés par établissement, dans l’application de démonstration</figcaption></figure>
+
+<h2>Vérifications et limites</h2>
+
+<ul>
+ <li>Les documents de démonstration contiennent 25 erreurs glissées exprès. Les 25 sont retrouvées, sans fausse alerte.</li>
+ <li>Les extractions de la démonstration sont écrites par un script. La qualité d’un vrai LLM n’a pas été mesurée.</li>
+ <li>Le SQL est écrit pour Oracle. La démonstration l’exécute dans DuckDB après une traduction automatique.</li>
+</ul>
+</article>
+</div>
+<p class="suite">Projet suivant&nbsp;: <a href="recherche-geographique.html">Moteur de recherche géographique</a></p>
+</main>
+<section class="contact" id="contact"><div class="large">
+ <div><h2>Un poste data à pourvoir&nbsp;?</h2><p>Disponible pour un CDI en Île-de-France ou ailleurs en France.</p></div>
+ <div><a class="mail" href="mailto:yacine.fezoui2002@gmail.com">yacine.fezoui2002@gmail.com</a>
+ <div class="actions"><button class="bouton" id="copier" type="button">Copier l’adresse</button><a class="bouton vide" href="https://www.linkedin.com/in/yacine-fezoui/">LinkedIn</a><a class="bouton vide" href="https://github.com/holy-heart">GitHub</a></div></div>
+ <small>Yacine Fezoui, 2026</small>
+</div></section>
+<dialog aria-label="Image agrandie"><button class="bouton" type="button">Fermer</button><img src="data:," alt=""></dialog>
+<script src="../site.js"></script>
+</body>
+</html>

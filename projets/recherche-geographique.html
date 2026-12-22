@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moteur de recherche géographique, Yacine Fezoui</title>
+<meta name="description" content="Un moteur de recherche qui utilise les lieux cités par la presse. Évalué sur 95 requêtes et 169 204 articles.">
+<link rel="canonical" href="https://holy-heart.github.io/projets/recherche-geographique.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Yacine Fezoui">
+<meta property="og:title" content="Moteur de recherche géographique, Yacine Fezoui">
+<meta property="og:description" content="Un moteur de recherche qui utilise les lieux cités par la presse. Évalué sur 95 requêtes et 169 204 articles.">
+<meta property="og:url" content="https://holy-heart.github.io/projets/recherche-geographique.html">
+<meta property="og:image" content="https://holy-heart.github.io/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3b2568">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="large tete">
+ <a class="nom" href="../index.html"><img src="../logo.svg" width="34" height="31" alt="">Yacine Fezoui</a>
+ <a href="../index.html#profil">Profil</a><a href="../index.html#projets">Projets</a>
+ <a class="ext" href="https://github.com/holy-heart">GitHub</a><a class="ext" href="https://www.linkedin.com/in/yacine-fezoui/">LinkedIn</a>
+ <a class="bouton" href="#contact">Contact</a>
+</header>
+<main class="large">
+<a class="retour" href="../index.html#projets">Tous les projets</a>
+<h1>Moteur de recherche géographique</h1>
+<div class="page">
+<aside class="apropos">
+ <h2>À propos</h2>
+ <p>Projet universitaire de recherche d’information</p>
+ <ul class="liens"><li><a href="https://github.com/holy-heart/nlp-index-geographique-whoosh">Code sur GitHub</a></li></ul>
+ <ul class="outils"><li>Python</li><li>NLP</li><li>Whoosh</li><li>BM25F</li><li>spaCy</li><li>WordNet</li></ul>
+</aside>
+<article class="readme">
+<p>Un article sur la grippe aviaire en Indonésie répond à «&nbsp;Bird flu in Asia&nbsp;», mais le mot «&nbsp;Asia&nbsp;» n’y figure pas. Une recherche par mots-clés le classe trop bas. Ce projet utilise les lieux cités dans chaque article pour le faire remonter.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Les lieux d’un article sont situés sur la carte, puis combinés au score du texte"><img src="../images/geo-principe.webp" width="1600" height="392" alt="Les lieux d’un article sont situés sur la carte, puis combinés au score du texte" loading="lazy"></button></figure>
+
+<h2>Résultats</h2>
+
+<p>Quatre méthodes ont été comparées sur GeoCLEF 2005-2008, un jeu de test avec 95 requêtes, 169&nbsp;204 articles de presse et des jugements de pertinence faits par des humains. La précision moyenne (MAP) passe de 0,198 à 0,259, soit +31&nbsp;%.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Résultats des quatre méthodes sur quatre mesures"><img src="../images/geo-resultats.webp" width="1600" height="461" alt="Résultats des quatre méthodes sur quatre mesures" loading="lazy"></button></figure>
+
+<ul>
+ <li>56 requêtes s’améliorent, 19 baissent.</li>
+ <li>Les deux méthodes qui comparent seulement les noms de lieux font moins bien que les mots-clés.</li>
+ <li>Les réglages sont choisis sur une moitié des requêtes et testés sur l’autre.</li>
+</ul>
+
+<h2>Comment ça marche</h2>
+
+<ol>
+ <li>Le texte est nettoyé&nbsp;: accents, mots vides, pluriels.</li>
+ <li>Chaque lieu cité est situé dans son pays, sa région et son continent, d’après ses coordonnées.</li>
+ <li>Whoosh indexe les mots et les zones.</li>
+ <li>spaCy repère les lieux dans la requête.</li>
+ <li>Le score du texte est combiné au nombre de lieux cités dans la zone demandée.</li>
+</ol>
+
+<h2>L’application</h2>
+
+<p>La recherche par mots-clés est à gauche, le classement avec les lieux à droite. Un trait relie chaque article à sa nouvelle place.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Application : la carte de l’Asie et deux classements reliés par des traits"><img src="../images/geo-application.webp" width="1600" height="1788" alt="Application : la carte de l’Asie et deux classements reliés par des traits" loading="lazy"></button><figcaption>Corpus de démonstration&nbsp;: 227 articles de Wikinews (CC BY 2.5)</figcaption></figure>
+
+<h2>Limites</h2>
+
+<ul>
+ <li>Dans 17 requêtes sur 95, aucune zone n’est reconnue&nbsp;: fleuves, massifs, ou «&nbsp;les tropiques&nbsp;». Le moteur garde alors le classement par mots-clés.</li>
+ <li>Les coordonnées des lieux sont fournies avec les articles. Sur des textes bruts, il faudrait d’abord les trouver.</li>
+</ul>
+</article>
+</div>
+<p class="suite">Projet suivant&nbsp;: <a href="ventes-power-bi.html">Analyse de ventes avec Power BI</a></p>
+</main>
+<section class="contact" id="contact"><div class="large">
+ <div><h2>Un poste data à pourvoir&nbsp;?</h2><p>Disponible pour un CDI en Île-de-France ou ailleurs en France.</p></div>
+ <div><a class="mail" href="mailto:yacine.fezoui2002@gmail.com">yacine.fezoui2002@gmail.com</a>
+ <div class="actions"><button class="bouton" id="copier" type="button">Copier l’adresse</button><a class="bouton vide" href="https://www.linkedin.com/in/yacine-fezoui/">LinkedIn</a><a class="bouton vide" href="https://github.com/holy-heart">GitHub</a></div></div>
+ <small>Yacine Fezoui, 2026</small>
+</div></section>
+<dialog aria-label="Image agrandie"><button class="bouton" type="button">Fermer</button><img src="data:," alt=""></dialog>
+<script src="../site.js"></script>
+</body>
+</html>

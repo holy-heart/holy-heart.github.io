@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observatoire des offres d’emploi data, Yacine Fezoui</title>
+<meta name="description" content="Une chaîne Airflow, Snowflake et dbt récupère chaque jour les offres d’emploi data en France, et une IA en extrait les compétences demandées.">
+<link rel="canonical" href="https://holy-heart.github.io/projets/observatoire.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Yacine Fezoui">
+<meta property="og:title" content="Observatoire des offres d’emploi data, Yacine Fezoui">
+<meta property="og:description" content="Une chaîne Airflow, Snowflake et dbt récupère chaque jour les offres d’emploi data en France, et une IA en extrait les compétences demandées.">
+<meta property="og:url" content="https://holy-heart.github.io/projets/observatoire.html">
+<meta property="og:image" content="https://holy-heart.github.io/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3b2568">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="large tete">
+ <a class="nom" href="../index.html"><img src="../logo.svg" width="34" height="31" alt="">Yacine Fezoui</a>
+ <a href="../index.html#profil">Profil</a><a href="../index.html#projets">Projets</a>
+ <a class="ext" href="https://github.com/holy-heart">GitHub</a><a class="ext" href="https://www.linkedin.com/in/yacine-fezoui/">LinkedIn</a>
+ <a class="bouton" href="#contact">Contact</a>
+</header>
+<main class="large">
+<a class="retour" href="../index.html#projets">Tous les projets</a>
+<h1>Observatoire des offres d’emploi data</h1>
+<div class="page">
+<aside class="apropos">
+ <h2>À propos</h2>
+ <p>Projet personnel</p>
+ <ul class="liens"><li><a href="https://github.com/holy-heart/observatoire-competences-data">Code sur GitHub</a></li><li><a href="https://holy-heart.github.io/observatoire-competences-data/">Documentation des données</a></li></ul>
+ <ul class="outils"><li>Python</li><li>SQL</li><li>Airflow</li><li>Docker</li><li>Snowflake</li><li>dbt</li><li>LLM</li><li>GitHub Actions</li><li>Streamlit</li></ul>
+</aside>
+<article class="readme">
+<p>Ce projet récupère chaque jour les offres d’emploi data publiées en France, les analyse, et en extrait avec une IA les compétences demandées, le niveau, le salaire et le télétravail. Le résultat est un tableau de bord du marché de l’emploi data.</p>
+
+<h2>Le problème</h2>
+
+<p>TalentData, un client fictif, forme aux métiers de la data. Pour savoir quoi enseigner, il veut répondre à trois questions à partir de vraies offres&nbsp;:</p>
+
+<ul>
+ <li>Quels métiers data recrutent, et où&nbsp;?</li>
+ <li>Quelles compétences sont demandées pour chaque métier&nbsp;?</li>
+ <li>Quels salaires, et quelle place pour les juniors&nbsp;?</li>
+</ul>
+
+<h2>Résultats</h2>
+
+<p>Sur 1&nbsp;090 offres publiées entre le 14 novembre et le 16 décembre 2026&nbsp;:</p>
+
+<ul>
+ <li>Data engineer est le métier le plus recherché, avec 340 offres. 14&nbsp;% sont ouvertes aux juniors.</li>
+ <li>SQL, dbt et Python sont les trois compétences les plus citées pour ce métier.</li>
+ <li>Le salaire annuel brut médian d’un data engineer est de 46&nbsp;000 €, calculé sur les 111 offres qui affichent un salaire.</li>
+</ul>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Les 15 compétences les plus demandées aux data engineers"><img src="../images/observatoire-competences.webp" width="1764" height="460" alt="Les 15 compétences les plus demandées aux data engineers" loading="lazy"></button><figcaption>Page «&nbsp;Compétences&nbsp;» du tableau de bord Streamlit</figcaption></figure>
+
+<h2>Architecture</h2>
+
+<ol>
+ <li>Python récupère les offres avec l’API Adzuna.</li>
+ <li>Les fichiers sont chargés dans Snowflake. Relancer le chargement ne crée pas de doublon.</li>
+ <li>dbt nettoie les données et construit les tables finales.</li>
+ <li>Snowflake Cortex envoie chaque nouvelle offre au modèle d’IA, une seule fois.</li>
+ <li>Streamlit affiche le tableau de bord.</li>
+</ol>
+
+<p>Airflow, lancé dans Docker, exécute le tout chaque jour. Une tâche démarre seulement si la précédente a réussi.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Airflow : les tâches extraire, charger et dbt_build ont réussi"><img src="../images/observatoire-airflow.webp" width="1372" height="760" alt="Airflow : les tâches extraire, charger et dbt_build ont réussi" loading="lazy"></button><figcaption>Le DAG dans Airflow</figcaption></figure>
+
+<h2>Extraction par IA</h2>
+
+<p>Le modèle reçoit le titre et l’extrait de l’offre, et doit répondre dans un format JSON imposé. Pour vérifier ses réponses, 30 offres tirées au hasard ont été annotées à la main.</p>
+
+<div class="tableau"><table>
+<thead><tr><th scope="col">Méthode</th><th scope="col">F1 compétences</th><th scope="col">Niveau juste</th><th scope="col">Coût pour 1&nbsp;000 offres</th></tr></thead>
+<tbody>
+<tr><td>Claude Haiku 4.5</td><td>0,92</td><td>28/30</td><td>environ 3 $</td></tr>
+<tr><td>Claude Sonnet 4.6</td><td>0,82</td><td>29/30</td><td>environ 10 $</td></tr>
+<tr><td>Mots-clés</td><td>0,94</td><td>non mesuré</td><td>0 $</td></tr>
+</tbody></table></div>
+
+<p>Haiku a été retenu&nbsp;: il suffit pour cette tâche et coûte trois fois moins cher. Le score des mots-clés est flatteur, car l’évaluation ne compte que les compétences du dictionnaire.</p>
+
+<h2>Qualité</h2>
+
+<ul>
+ <li>35 tests dbt sur les tables.</li>
+ <li>À chaque pull request, GitHub Actions lance les tests Python et reconstruit les tables dans un schéma temporaire.</li>
+ <li>Un rôle Snowflake par usage. Seul le pipeline écrit en production.</li>
+ <li>Aucun secret dans le dépôt.</li>
+</ul>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : GitHub : un contrôle a échoué, deux ont réussi"><img src="../images/observatoire-ci.webp" width="882" height="262" alt="GitHub : un contrôle a échoué, deux ont réussi" loading="lazy"></button><figcaption>Un test dbt en échec sur une pull request</figcaption></figure>
+
+<h2>Limites</h2>
+
+<ul>
+ <li>L’API ne donne que 500 caractères par annonce&nbsp;: les compétences sont sous-estimées.</li>
+ <li>Le nombre d’appels à l’API est limité, donc la collecte s’arrête aux 150 offres les plus récentes par métier.</li>
+ <li>Le métier est déduit de l’intitulé, avec des règles.</li>
+</ul>
+</article>
+</div>
+<p class="suite">Projet suivant&nbsp;: <a href="entrepot-hospitalier.html">Entrepôt de données hospitalières</a></p>
+</main>
+<section class="contact" id="contact"><div class="large">
+ <div><h2>Un poste data à pourvoir&nbsp;?</h2><p>Disponible pour un CDI en Île-de-France ou ailleurs en France.</p></div>
+ <div><a class="mail" href="mailto:yacine.fezoui2002@gmail.com">yacine.fezoui2002@gmail.com</a>
+ <div class="actions"><button class="bouton" id="copier" type="button">Copier l’adresse</button><a class="bouton vide" href="https://www.linkedin.com/in/yacine-fezoui/">LinkedIn</a><a class="bouton vide" href="https://github.com/holy-heart">GitHub</a></div></div>
+ <small>Yacine Fezoui, 2026</small>
+</div></section>
+<dialog aria-label="Image agrandie"><button class="bouton" type="button">Fermer</button><img src="data:," alt=""></dialog>
+<script src="../site.js"></script>
+</body>
+</html>

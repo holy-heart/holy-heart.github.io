@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Base de données d’une boutique de jeux vidéo, Yacine Fezoui</title>
+<meta name="description" content="Une boutique de jeux vidéo sur PostgreSQL, Oracle, Cassandra et Neo4j : transactions, optimisation de requêtes, réplication et graphe.">
+<link rel="canonical" href="https://holy-heart.github.io/projets/boutique-jeux-video.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Yacine Fezoui">
+<meta property="og:title" content="Base de données d’une boutique de jeux vidéo, Yacine Fezoui">
+<meta property="og:description" content="Une boutique de jeux vidéo sur PostgreSQL, Oracle, Cassandra et Neo4j : transactions, optimisation de requêtes, réplication et graphe.">
+<meta property="og:url" content="https://holy-heart.github.io/projets/boutique-jeux-video.html">
+<meta property="og:image" content="https://holy-heart.github.io/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3b2568">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="large tete">
+ <a class="nom" href="../index.html"><img src="../logo.svg" width="34" height="31" alt="">Yacine Fezoui</a>
+ <a href="../index.html#profil">Profil</a><a href="../index.html#projets">Projets</a>
+ <a class="ext" href="https://github.com/holy-heart">GitHub</a><a class="ext" href="https://www.linkedin.com/in/yacine-fezoui/">LinkedIn</a>
+ <a class="bouton" href="#contact">Contact</a>
+</header>
+<main class="large">
+<a class="retour" href="../index.html#projets">Tous les projets</a>
+<h1>Base de données d’une boutique de jeux vidéo</h1>
+<div class="page">
+<aside class="apropos">
+ <h2>À propos</h2>
+ <p>Projet personnel</p>
+ <ul class="liens"><li><a href="https://github.com/holy-heart/bdd-jeuxvideo-distribuee">Code sur GitHub</a></li></ul>
+ <ul class="outils"><li>PostgreSQL</li><li>PL/pgSQL</li><li>Oracle</li><li>PL/SQL</li><li>Cassandra</li><li>Neo4j</li><li>Cypher</li><li>Python</li></ul>
+</aside>
+<article class="readme">
+<p>Une boutique en ligne doit encaisser sans se tromper, rester ouverte si une machine tombe, et savoir quels jeux recommander. Ce projet part d’un modèle relationnel et le fait évoluer avec PostgreSQL, Oracle, Cassandra et Neo4j.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Un même achat dans PostgreSQL et Oracle, Cassandra et Neo4j"><img src="../images/boutique-ensemble.webp" width="1600" height="800" alt="Un même achat dans PostgreSQL et Oracle, Cassandra et Neo4j" loading="lazy"></button><figcaption>Les clients, les jeux et les achats sont fictifs.</figcaption></figure>
+
+<h2>PostgreSQL</h2>
+
+<p>Le modèle compte dix tables. Dix-neuf scénarios couvrent la vie de la boutique&nbsp;: payer un panier, appliquer une promotion, suivre le chiffre d’affaires, recommander un jeu.</p>
+
+<h3>Payer sans vendre trop</h3>
+
+<p>Si deux clients paient en même temps, ils peuvent prendre le même exemplaire. Avec 20 exemplaires en stock et 10 connexions simultanées, l’écriture directe en vend 25 à 29. La procédure retenue verrouille les jeux avant de lire le stock, et en vend toujours 20.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Dix essais : 25 à 29 ventes sans verrou, 20 avec verrous"><img src="../images/boutique-stock.webp" width="1600" height="560" alt="Dix essais : 25 à 29 ventes sans verrou, 20 avec verrous" loading="lazy"></button></figure>
+
+<h3>Requêtes optimisées</h3>
+
+<div class="tableau"><table>
+<thead><tr><th scope="col">Requête</th><th scope="col">Problème</th><th scope="col">Solution</th><th scope="col">Gain</th></tr></thead>
+<tbody>
+<tr><td>Chiffre d’affaires d’un mois</td><td>fonction sur la date, index inutilisable</td><td>intervalle de dates et index couvrant</td><td>56 fois</td></tr>
+<tr><td>Historique d’un client</td><td>clés étrangères non indexées</td><td>index sur les colonnes recherchées</td><td>133 fois</td></tr>
+<tr><td>Jeux à recommander</td><td>les mêmes clients sont visités plusieurs fois</td><td>une seule visite par client et par jeu</td><td>192 fois</td></tr>
+</tbody></table></div>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Durée des trois requêtes avant et après optimisation"><img src="../images/boutique-requetes.webp" width="1600" height="633" alt="Durée des trois requêtes avant et après optimisation" loading="lazy"></button><figcaption>Durées médianes, sur 500&nbsp;000 paniers pour les deux premières et 100&nbsp;000 pour la troisième</figcaption></figure>
+
+<h2>Oracle</h2>
+
+<p>Les mêmes tables et les mêmes scénarios sont écrits en PL/SQL. Traduire la syntaxe ne suffit pas. Par exemple, un déclencheur Oracle ne peut pas relire la table qu’il est en train de modifier&nbsp;: il faut un déclencheur composé.</p>
+
+<h2>Cassandra</h2>
+
+<p>Cassandra garde trois copies de chaque donnée sur quatre machines virtuelles. Il n’y a plus de jointures&nbsp;: les données sont rangées selon la question posée.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Quatre machines, trois copies de chaque donnée"><img src="../images/boutique-cassandra.webp" width="1600" height="702" alt="Quatre machines, trois copies de chaque donnée" loading="lazy"></button></figure>
+
+<h2>Neo4j</h2>
+
+<p>Les dix tables deviennent sept types de nœuds et six types de liens. Treize requêtes Cypher portent sur les ventes, le stock, les promotions, les recommandations et les jeux achetés ensemble.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : À gauche chaque table devient un nœud, à droite les tables de liaison deviennent des liens"><img src="../images/boutique-graphe.webp" width="1600" height="677" alt="À gauche chaque table devient un nœud, à droite les tables de liaison deviennent des liens" loading="lazy"></button></figure>
+
+<h2>Tests et limites</h2>
+
+<ul>
+ <li>27 tests vérifient les scénarios et les données sur PostgreSQL 16.</li>
+ <li>Pour Oracle, Cassandra et Neo4j, les tests vérifient les scripts sans les exécuter. Les quatre moteurs ne sont donc pas comparés en vitesse.</li>
+</ul>
+</article>
+</div>
+<p class="suite">Projet suivant&nbsp;: <a href="risque-credit-cardiaque.html">Prédiction du risque de crédit et cardiaque</a></p>
+</main>
+<section class="contact" id="contact"><div class="large">
+ <div><h2>Un poste data à pourvoir&nbsp;?</h2><p>Disponible pour un CDI en Île-de-France ou ailleurs en France.</p></div>
+ <div><a class="mail" href="mailto:yacine.fezoui2002@gmail.com">yacine.fezoui2002@gmail.com</a>
+ <div class="actions"><button class="bouton" id="copier" type="button">Copier l’adresse</button><a class="bouton vide" href="https://www.linkedin.com/in/yacine-fezoui/">LinkedIn</a><a class="bouton vide" href="https://github.com/holy-heart">GitHub</a></div></div>
+ <small>Yacine Fezoui, 2026</small>
+</div></section>
+<dialog aria-label="Image agrandie"><button class="bouton" type="button">Fermer</button><img src="data:," alt=""></dialog>
+<script src="../site.js"></script>
+</body>
+</html>

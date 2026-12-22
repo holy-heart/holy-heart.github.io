@@ -1,106 +1,166 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>holy-heart · Portfolio Data &amp; IA</title>
-<meta name="description" content="Ingénierie des données, analyse et IA appliquée. Trois projets à explorer, de la collecte d’offres d’emploi à l’identification par l’iris.">
-<meta name="theme-color" content="#f8faff">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
-<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yacine Fezoui, ingénieur Data et IA</title>
+<meta name="description" content="Ingénieur Data et IA, disponible pour un CDI en Île-de-France. Expérience chez Equancy, certifications AWS, Google Cloud et Dataiku, et sept projets : pipelines, SQL, LLM, NLP, Power BI.">
+<link rel="canonical" href="https://holy-heart.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Yacine Fezoui">
+<meta property="og:title" content="Yacine Fezoui, ingénieur Data et IA">
+<meta property="og:description" content="Ingénieur Data et IA, disponible pour un CDI en Île-de-France. Expérience chez Equancy, certifications AWS, Google Cloud et Dataiku, et sept projets : pipelines, SQL, LLM, NLP, Power BI.">
+<meta property="og:url" content="https://holy-heart.github.io/">
+<meta property="og:image" content="https://holy-heart.github.io/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3b2568">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script defer src="art.js"></script>
-<script defer src="app.js"></script>
-<script defer src="portrait.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Yacine Fezoui", "jobTitle": "Ingénieur Data & IA", "url": "https://holy-heart.github.io/", "image": "https://holy-heart.github.io/photo/photo.jpg", "sameAs": ["https://github.com/holy-heart", "https://www.linkedin.com/in/yacine-fezoui/"]}</script>
 </head>
-<body id="accueil">
-<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.68 22.6c.58.1.79-.25.79-.56v-2.18c-3.24.71-3.92-1.37-3.92-1.37-.52-1.36-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.77 2.73 1.26 3.39.96.11-.75.4-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.75 0-1.27.46-2.31 1.2-3.12-.12-.29-.52-1.48.12-3.08 0 0 .99-.31 3.2 1.19a11 11 0 0 1 5.84 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.79.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.47-2.73 5.45-5.32 5.74.42.36.79 1.07.79 2.16v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7z"/></symbol>
-<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
-<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
-<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4.3 14.4 4.3 9.5a7.7 7.7 0 1 1 15.4 0C19.7 14.4 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.7"/></symbol>
-</svg>
-<header>
- <nav class="wrap" aria-label="Navigation principale">
-  <a class="brand" href="#accueil"><img src="logo.svg" width="36" height="32" alt="">Yacine FEZOUI</a>
-  <a href="#projets">Projets</a>
-  <a href="#parcours">Parcours</a>
-  <a class="git" href="https://github.com/holy-heart" target="_blank" rel="noopener noreferrer" aria-label="Profil GitHub de holy-heart"><svg aria-hidden="true"><use href="#git"/></svg><span>GitHub</span></a>
- </nav>
+<body>
+<header class="large tete">
+ <a class="nom" href="index.html"><img src="logo.svg" width="34" height="31" alt="">Yacine Fezoui</a>
+ <a href="index.html#profil">Profil</a><a href="index.html#projets">Projets</a>
+ <a class="ext" href="https://github.com/holy-heart">GitHub</a><a class="ext" href="https://www.linkedin.com/in/yacine-fezoui/">LinkedIn</a>
+ <a class="bouton" href="#contact">Contact</a>
 </header>
 <main>
- <section class="intro" aria-labelledby="titre">
-  <div class="wrap hero">
-   <div class="copy">
-    <div class="identite">
-     <img id="portrait" hidden width="88" height="88" alt="Photo de profil">
-     <div class="status"><span>Disponible en CDI</span><span><svg aria-hidden="true"><use href="#pin"/></svg>Île-de-France · Mobilité France entière</span></div>
-    </div>
-    <h1 id="titre">Ingénieur Data<br>&amp; <em>IA appliquée.</em></h1>
-    <p>Diplômé d'un Master Data & Informatique décisionnelle (Sorbonne), avec une expérience en conseil data & IA : projets de migration ETL Talend vers PySpark (AWS) et d'IA générative (RAG) sur Dataiku. Projet personnel d'analyse des offres d'emploi data avec Airflow, Snowflake, dbt et des LLM. Certifié AWS, Google Cloud et Dataiku. Disponible immédiatement pour un CDI en Île-de-France ; mobile France entière.</p>
-    <a class="cta" href="#projets"><svg aria-hidden="true"><use href="#grid"/></svg>Explorer mes projets</a>
+<!-- Introduction -->
+<section class="large intro">
+ <div class="qui"><img src="photo/photo.jpg" width="92" height="92" alt="Portrait de Yacine Fezoui"><h1>Ingénieur Data&nbsp;&amp;&nbsp;IA</h1></div>
+ <p>Diplômé d’un Master Data et Informatique décisionnelle (Sorbonne Paris Nord), avec une expérience de Data Engineer chez Equancy, cabinet de conseil data et IA.</p>
+ <p>Disponible pour un CDI en Île-de-France, et mobile dans toute la France.</p>
+ <div class="actions"><a class="bouton" href="#contact">Me contacter</a><a class="bouton vide" href="#projets">Voir les projets</a></div>
+</section>
+
+<div class="large corps">
+<!-- Profil -->
+<section class="profil" id="profil">
+ <h2>Profil</h2>
+ <h3>Expériences</h3>
+ <ul>
+  <li><div class="ligne"><h4>Data Engineer, Equancy</h4><span>2026</span></div><p>Cabinet de conseil data et IA, Paris</p>
+   <ul class="points">
+    <li><b>Migration de Talend vers PySpark sur AWS</b>, à quatre, pour une entreprise de relation client.</li>
+    <li>Mon outil Python analyse les <b>450 traitements en moins de dix minutes</b>. Une IA s’en sert pour écrire les scripts, puis nous comparons les résultats à ceux d’origine.</li>
+    <li><b>Assistant IA pour l’équipe RH</b> sur Dataiku. Testé sur 20 e-mails, sans erreur de classement ni de réponse.</li>
+   </ul></li>
+  <li><div class="ligne"><h4>Développeur web, ENTMV Ferries</h4><span>2023</span></div><p>Application de suivi de 731 marins, développée à trois.</p></li>
+ </ul>
+ <h3>Formation</h3>
+ <ul>
+  <li><div class="ligne"><h4>Master 2 Exploration Informatique des Données et Décisionnel</h4><span>2026</span></div><p>Sorbonne Paris Nord</p></li>
+  <li><div class="ligne"><h4>Master Web Intelligence et Science des Données</h4><span>2026</span></div><p>USMBA de Fès</p></li>
+  <li><div class="ligne"><h4>Licence Analyse et Sciences de Données</h4><span>2024</span></div><p>Faculté Centrale</p></li>
+ </ul>
+ <h3>Certifications</h3>
+ <ul>
+  <li><div class="ligne"><a href="https://www.credly.com/badges/7f32b877-a7a2-4a45-b36f-a097cf4f4655/public_url">AWS Certified Solutions Architect – Associate</a></div><p>Elle valide ma capacité à concevoir une architecture sécurisée, qui résiste aux pannes et suit la charge.</p></li>
+  <li><div class="ligne"><a href="https://www.credly.com/badges/458b6b00-4c58-42bb-83c0-6aafaae64a84/public_url">Google Cloud Digital Leader</a></div><p>Je peux expliquer à quoi servent les services de Google Cloud et lesquels répondent à un besoin.</p></li>
+  <li><div class="ligne"><a href="https://verify.skilljar.com/c/9ym6cwfw88ss">Dataiku MLOps Practitioner</a></div><p>Elle couvre la mise en production d’un modèle et son suivi dans le temps.</p></li>
+ </ul>
+ <h3>Langues</h3>
+ <ul><li><div class="ligne"><h4>Français</h4><span>C2</span></div></li><li><div class="ligne"><h4>Anglais courant</h4><span>CLES B2</span></div></li></ul>
+</section>
+
+<!-- Projets -->
+<section class="projets" id="projets">
+ <h2>Projets</h2>
+ <div class="mots" role="group" aria-label="Afficher les projets par mot-clé"></div>
+ <p class="invisible" aria-live="polite" id="compte"></p>
+ <div class="liste">
+
+  <!-- Observatoire des offres d'emploi data -->
+  <article class="projet" data-themes="Python|SQL|Pipelines|LLM|Data visualisation">
+   <img src="images/apercu-observatoire.webp" width="900" height="562" alt="Tableau de bord : les compétences les plus demandées aux data engineers, SQL en tête">
+   <div>
+    <h3><a href="projets/observatoire.html">Observatoire des offres d’emploi data</a></h3>
+    <p class="fait">1&nbsp;090 offres analysées</p>
+    <p>Une chaîne automatique récupère les offres publiées en France, et une IA en extrait les compétences demandées.</p>
+    <ul class="outils"><li>Airflow</li><li>Snowflake</li><li>dbt</li><li>SQL</li><li>Python</li><li>LLM</li><li>Streamlit</li></ul>
    </div>
-   <div class="scene" aria-hidden="true"><canvas id="relief" width="1600" height="1072"></canvas></div>
-  </div>
- </section>
- <section class="wrap selection" id="projets" aria-labelledby="projets-titre">
-  <div class="sect-heading"><h2 id="projets-titre">Projets sélectionnés</h2>
-   <div class="switch filters" role="group" aria-label="Filtrer par domaine">
-    <button type="button" aria-pressed="true" data-filter="all">Tous</button>
-    <button type="button" aria-pressed="false" data-filter="eng">Data Engineering</button>
-    <button type="button" aria-pressed="false" data-filter="bi">Analyse &amp; BI</button>
-    <button type="button" aria-pressed="false" data-filter="ml">IA &amp; ML</button>
+  </article>
+
+  <!-- Entrepôt de données hospitalières -->
+  <article class="projet" data-themes="Python|SQL|Pipelines|LLM">
+   <img src="images/apercu-hopital.webp" width="900" height="562" alt="Services et lits lus dans un document d’hôpital, avec un zéro barré car il voulait dire « inconnu »">
+   <div>
+    <h3><a href="projets/entrepot-hospitalier.html">Entrepôt de données hospitalières</a></h3>
+    <p class="fait">25 erreurs glissées exprès, 25 retrouvées</p>
+    <p>Une IA lit les documents des hôpitaux et remplit un entrepôt Oracle. Une valeur absente du document est écartée.</p>
+    <ul class="outils"><li>Oracle</li><li>SQL</li><li>Python</li><li>LLM</li></ul>
    </div>
-  </div>
-  <div id="gallery">
-   <a class="project" data-domain="eng ml" href="#offres" aria-haspopup="dialog">
-    <div class="cover whale"><img src="art/baleine-pipeline.webp" width="1585" height="992" alt=""><span><svg aria-hidden="true"><use href="#plus"/></svg></span></div>
-    <h3>Pipeline ELT et IA pour analyser 1 090 offres d’emploi data</h3>
-    <p>Un modèle de langage repère-t-il mieux les compétences recherchées qu’une liste de mots-clés&nbsp;?</p>
-    <div class="tech">Airflow <b>·</b> Docker <b>·</b> Snowflake <b>·</b> dbt</div>
-   </a>
-   <a class="project" data-domain="bi" href="#ventes" aria-haspopup="dialog">
-    <div class="cover bike"><img src="art/velo.webp" width="1587" height="991" alt=""><span><svg aria-hidden="true"><use href="#plus"/></svg></span></div>
-    <h3>Analyse des ventes de vélos et d’accessoires avec Power BI</h3>
-    <p>Sur la boutique en ligne d’AdventureWorks, les accessoires se vendent plus souvent que les vélos. Rapportent-ils davantage&nbsp;?</p>
-    <div class="tech">SQL Server <b>·</b> Power BI <b>·</b> DAX</div>
-   </a>
-   <a class="project" data-domain="ml" href="#iris" aria-haspopup="dialog">
-    <div class="cover iris"><canvas id="iris-art" width="1040" height="650" aria-hidden="true"></canvas><span><svg aria-hidden="true"><use href="#plus"/></svg></span></div>
-    <h3>Identification de personnes par l’iris avec OpenCV</h3>
-    <p>Sur 384 images, comment reconnaître un iris tout en écartant les correspondances incertaines&nbsp;?</p>
-    <div class="tech">Python <b>·</b> OpenCV <b>·</b> Django</div>
-   </a>
-  </div>
- </section>
- <section class="wrap experience" id="parcours" aria-labelledby="parcours-titre">
-  <div class="lead">
-   <h2 id="parcours-titre">Mon parcours</h2>
-   <p>Je recherche un CDI en priorité en Île-de-France et je suis mobile dans toute la France.</p>
-  </div>
-  <div class="timeline">
-   <article><div class="meta">Avril à septembre 2026 · Paris</div>
-    <h3>Data Engineer chez Equancy</h3>
-    <p>Lors de mon stage de fin d’études, j’ai développé un outil Python qui analyse 450&nbsp;traitements Talend et décrit leur logique en moins de dix minutes. L’équipe s’appuyait sur cette description pour générer puis vérifier les scripts PySpark sur AWS.</p>
-    <p>En parallèle, j’ai conçu sur Dataiku un assistant qui retrouve les passages utiles de la documentation RH et propose des réponses aux e-mails.</p>
-   </article>
-   <article><div class="meta">2026 · Double diplôme</div>
-    <h3>Informatique décisionnelle et science des données</h3>
-    <p>Master EID2 à l’Université Sorbonne Paris Nord et master WISD à l’Université Sidi Mohamed Ben Abdellah de Fès.</p>
-   </article>
-   <article><div class="meta">Février à juin 2023 · Alger</div>
-    <h3>Développement web chez Algérie Ferries</h3>
-    <p>En stage dans une équipe de trois, j’ai contribué à une application qui permet aux équipes à terre de suivre les embarquements, les débarquements et les congés de 731&nbsp;marins.</p>
-   </article>
-  </div>
- </section>
+  </article>
+
+  <!-- Moteur de recherche géographique -->
+  <article class="projet" data-themes="Python|NLP">
+   <img src="images/apercu-geo.webp" width="900" height="562" alt="Carte de l’application : l’Asie surlignée et les lieux cités par les articles" loading="lazy">
+   <div>
+    <h3><a href="projets/recherche-geographique.html">Moteur de recherche géographique</a></h3>
+    <p class="fait">+31&nbsp;% de précision moyenne sur 95 recherches</p>
+    <p>Il retrouve un article de presse grâce aux lieux cités, même quand la région cherchée n’est pas écrite.</p>
+    <ul class="outils"><li>Python</li><li>NLP</li><li>Whoosh</li><li>spaCy</li></ul>
+   </div>
+  </article>
+
+  <!-- Analyse de ventes avec Power BI -->
+  <article class="projet" data-themes="SQL|Pipelines|Data visualisation">
+   <img src="images/apercu-ventes.webp" width="900" height="562" alt="Page du rapport Power BI sur les accessoires achetés avec un vélo" loading="lazy">
+   <div>
+    <h3><a href="projets/ventes-power-bi.html">Analyse de ventes avec Power BI</a></h3>
+    <p class="fait">74&nbsp;% des commandes de vélos contiennent un accessoire</p>
+    <p>Deux rapports&nbsp;: un fabricant de vélos (base de démonstration AdventureWorks) et un hypermarché.</p>
+    <ul class="outils"><li>Power BI</li><li>DAX</li><li>SQL</li><li>Talend</li><li>Oracle</li></ul>
+   </div>
+  </article>
+
+  <!-- Base de données d'une boutique de jeux vidéo -->
+  <article class="projet" data-themes="Python|SQL">
+   <img src="images/apercu-boutique.webp" width="900" height="562" alt="Schéma des tables de la boutique : panier, ligne_panier, jeu et les tables autour" loading="lazy">
+   <div>
+    <h3><a href="projets/boutique-jeux-video.html">Base de données d’une boutique de jeux vidéo</a></h3>
+    <p class="fait">Trois requêtes rendues 56 à 192 fois plus rapides</p>
+    <p>La même boutique sur quatre moteurs, avec un stock qui reste juste quand plusieurs clients paient ensemble.</p>
+    <ul class="outils"><li>PostgreSQL</li><li>Oracle</li><li>Cassandra</li><li>Neo4j</li><li>SQL</li><li>Python</li></ul>
+   </div>
+  </article>
+
+  <!-- Prédiction du risque de crédit et cardiaque -->
+  <article class="projet" data-themes="Python|Machine learning">
+   <img src="images/apercu-credit.webp" width="900" height="562" alt="Graphique : rappel et précision du modèle de crédit selon la façon de tester" loading="lazy">
+   <div>
+    <h3><a href="projets/risque-credit-cardiaque.html">Prédiction du risque de crédit et cardiaque</a></h3>
+    <p class="fait">65&nbsp;% des défauts de paiement repérés</p>
+    <p>Deux événements rares à prédire. Le projet montre aussi pourquoi un premier score de 94&nbsp;% était trompeur.</p>
+    <ul class="outils"><li>Python</li><li>Machine learning</li><li>scikit-learn</li><li>Keras</li><li>Flask</li></ul>
+   </div>
+  </article>
+
+  <!-- Reconnaissance de l'iris -->
+  <article class="projet" data-themes="Python|Computer vision">
+   <img src="images/apercu-iris.webp" width="900" height="562" alt="Application : les points communs entre deux photos du même œil, reliés par des traits" loading="lazy">
+   <div>
+    <h3><a href="projets/reconnaissance-iris.html">Reconnaissance de l’iris</a></h3>
+    <p class="fait">383 photos sur 384 identifiées</p>
+    <p>À partir de la photo d’un œil, l’application retrouve la personne, ou refuse de répondre si elle n’est pas sûre.</p>
+    <ul class="outils"><li>Python</li><li>Computer vision</li><li>OpenCV</li><li>Django</li></ul>
+   </div>
+  </article>
+ </div>
+</section>
+</div>
 </main>
-<footer><div class="wrap"><a class="brand" href="#accueil"><img src="logo.svg" width="34" height="30" alt="">holy-heart</a>
- <a class="git" href="https://github.com/holy-heart" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#git"/></svg>Mon profil GitHub</a></div>
-</footer>
-<dialog id="detail" aria-labelledby="case-name">
- <div class="dialog-head"><span class="meta" id="domain"></span><button aria-label="Fermer le projet" id="close" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button></div>
- <div id="story"></div>
-</dialog>
-</body></html>
+<section class="contact" id="contact"><div class="large">
+ <div><h2>Un poste data à pourvoir&nbsp;?</h2><p>Disponible pour un CDI en Île-de-France ou ailleurs en France.</p></div>
+ <div><a class="mail" href="mailto:yacine.fezoui2002@gmail.com">yacine.fezoui2002@gmail.com</a>
+ <div class="actions"><button class="bouton" id="copier" type="button">Copier l’adresse</button><a class="bouton vide" href="https://www.linkedin.com/in/yacine-fezoui/">LinkedIn</a><a class="bouton vide" href="https://github.com/holy-heart">GitHub</a></div></div>
+ <small>Yacine Fezoui, 2026</small>
+</div></section>
+<script src="site.js"></script>
+</body>
+</html>

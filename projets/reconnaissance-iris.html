@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reconnaissance de l’iris, Yacine Fezoui</title>
+<meta name="description" content="À partir de la photo d’un œil, l’application retrouve la personne ou refuse de répondre. OpenCV, SIFT et Django, évalués sur la base UPOL.">
+<link rel="canonical" href="https://holy-heart.github.io/projets/reconnaissance-iris.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Yacine Fezoui">
+<meta property="og:title" content="Reconnaissance de l’iris, Yacine Fezoui">
+<meta property="og:description" content="À partir de la photo d’un œil, l’application retrouve la personne ou refuse de répondre. OpenCV, SIFT et Django, évalués sur la base UPOL.">
+<meta property="og:url" content="https://holy-heart.github.io/projets/reconnaissance-iris.html">
+<meta property="og:image" content="https://holy-heart.github.io/images/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3b2568">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="large tete">
+ <a class="nom" href="../index.html"><img src="../logo.svg" width="34" height="31" alt="">Yacine Fezoui</a>
+ <a href="../index.html#profil">Profil</a><a href="../index.html#projets">Projets</a>
+ <a class="ext" href="https://github.com/holy-heart">GitHub</a><a class="ext" href="https://www.linkedin.com/in/yacine-fezoui/">LinkedIn</a>
+ <a class="bouton" href="#contact">Contact</a>
+</header>
+<main class="large">
+<a class="retour" href="../index.html#projets">Tous les projets</a>
+<h1>Reconnaissance de l’iris</h1>
+<div class="page">
+<aside class="apropos">
+ <h2>À propos</h2>
+ <p>Projet universitaire, réalisé seul</p>
+ <ul class="liens"><li><a href="https://github.com/holy-heart/Identification-individus-iris">Code sur GitHub</a></li></ul>
+ <ul class="outils"><li>Python</li><li>Computer vision</li><li>OpenCV</li><li>SIFT</li><li>Django</li></ul>
+</aside>
+<article class="readme">
+<p>À partir de la photo d’un œil, l’application retrouve à qui appartient l’iris parmi 128 yeux enregistrés, ou refuse de conclure si aucun ne ressemble assez.</p>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Les étapes : image reçue, égalisation, zone de l’iris, points SIFT, comparaison, décision"><img src="../images/iris-etapes.webp" width="1600" height="981" alt="Les étapes : image reçue, égalisation, zone de l’iris, points SIFT, comparaison, décision" loading="lazy"></button></figure>
+
+<h2>Données</h2>
+
+<p>La base UPOL contient 64 personnes, œil gauche et œil droit, photographiés trois fois&nbsp;: 384 images. Les prises sont faites avec le même appareil, l’œil centré et l’éclairage constant.</p>
+
+<h2>Traitement</h2>
+
+<ol>
+ <li>L’image est convertie en niveaux de gris, puis son histogramme est égalisé pour faire ressortir la texture de l’iris.</li>
+ <li>Seuls les points situés dans l’anneau de l’iris sont gardés.</li>
+ <li>SIFT détecte les points d’intérêt et les décrit.</li>
+ <li>Chaque point est comparé à ceux des images enregistrées. Un point qui ressemble autant à deux endroits est écarté.</li>
+ <li>L’œil qui a le plus de points communs est retenu s’il dépasse 100 points. Sinon, l’application refuse de répondre.</li>
+</ol>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : En haut, deux photos du même œil : 187 points communs. En bas, un autre œil : 20 points"><img src="../images/iris-comparaison.webp" width="1565" height="1249" alt="En haut, deux photos du même œil : 187 points communs. En bas, un autre œil : 20 points" loading="lazy"></button><figcaption>En haut, deux photos du même œil. En bas, le meilleur candidat quand l’œil n’est pas dans la base.</figcaption></figure>
+
+<h2>Évaluation</h2>
+
+<p>Une photo déjà présente dans la base se retrouve toujours elle-même. Chaque photo est donc retirée de la base avant d’être cherchée.</p>
+
+<div class="tableau"><table>
+<thead><tr><th scope="col">Mesure</th><th scope="col">Résultat</th></tr></thead>
+<tbody>
+<tr><td>Œil enregistré, bien identifié</td><td>383 / 384</td></tr>
+<tr><td>Œil enregistré, refusé à tort</td><td>1 / 384</td></tr>
+<tr><td>Œil enregistré, confondu avec un autre</td><td>0 / 384</td></tr>
+<tr><td>Œil absent de la base, accepté à tort</td><td>0 / 384</td></tr>
+</tbody></table></div>
+
+<figure><button class="zoom" type="button" aria-label="Agrandir : Distribution des scores : même œil contre yeux différents"><img src="../images/iris-scores.webp" width="983" height="604" alt="Distribution des scores : même œil contre yeux différents" loading="lazy"></button></figure>
+
+<p>L’égalisation d’histogramme est l’étape décisive&nbsp;: sans elle, le bon œil n’arrive en tête que dans 62&nbsp;% des recherches testées.</p>
+
+<h2>Limites</h2>
+
+<ul>
+ <li>La base est petite et homogène. Une photo prise au téléphone n’a pas été testée.</li>
+ <li>La zone de l’iris est un anneau fixe&nbsp;: l’œil doit être bien centré.</li>
+ <li>La comparaison prend 19 secondes sur la machine de test, et ce temps augmente avec la taille de la base.</li>
+</ul>
+
+<h2>Références</h2>
+
+<ul>
+ <li>D. G. Lowe, <em>Distinctive Image Features from Scale-Invariant Keypoints</em>, 2004</li>
+ <li>M. Dobeš et L. Machala, <em>Iris Database</em>, université Palacký d’Olomouc</li>
+</ul>
+</article>
+</div>
+<p class="suite">Projet suivant&nbsp;: <a href="observatoire.html">Observatoire des offres d’emploi data</a></p>
+</main>
+<section class="contact" id="contact"><div class="large">
+ <div><h2>Un poste data à pourvoir&nbsp;?</h2><p>Disponible pour un CDI en Île-de-France ou ailleurs en France.</p></div>
+ <div><a class="mail" href="mailto:yacine.fezoui2002@gmail.com">yacine.fezoui2002@gmail.com</a>
+ <div class="actions"><button class="bouton" id="copier" type="button">Copier l’adresse</button><a class="bouton vide" href="https://www.linkedin.com/in/yacine-fezoui/">LinkedIn</a><a class="bouton vide" href="https://github.com/holy-heart">GitHub</a></div></div>
+ <small>Yacine Fezoui, 2026</small>
+</div></section>
+<dialog aria-label="Image agrandie"><button class="bouton" type="button">Fermer</button><img src="data:," alt=""></dialog>
+<script src="../site.js"></script>
+</body>
+</html>
